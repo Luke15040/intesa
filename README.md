@@ -4,7 +4,7 @@ Gioco di parole da festa, da telefono. Due persone danno indizi dicendo una paro
 
 - **Un telefono:** apri la pagina e premi Via.
 - **Due telefoni:** sul primo tocca l'icona del telefono, con il secondo inquadra il codice: diventa il pulsante.
-- Si gioca con le proprie carte o con le parole sullo schermo.
+- Oltre 2000 parole, più quelle che aggiungete voi.
 
 Grafica e suoni sono originali. Librerie: [PeerJS](https://peerjs.com) e [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). Carattere: Rubik (SIL OFL).
 

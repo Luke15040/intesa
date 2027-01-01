@@ -37,9 +37,6 @@ h1{white-space:nowrap;font-size:clamp(20px,5.8vw,25px);font-weight:900;line-heig
 .ic:disabled{opacity:.3}
 #tel.si{background:var(--teal);color:#fff}
 .off .wave{display:none}.ic:not(.off) .mute{display:none}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);border-radius:26px;padding:4px}
-.seg button{min-height:44px;border-radius:22px;background:none;color:var(--paper);font-weight:700}
-.seg [aria-pressed=true]{background:var(--paper);color:var(--ink)}
 #teams{display:flex;gap:6px}
 #teams button{flex:1;min-height:44px;background:none;border-bottom:4px solid #2a123833;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px}
 #teams span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -55,15 +52,13 @@ h1{white-space:nowrap;font-size:clamp(20px,5.8vw,25px);font-weight:900;line-heig
  <button class="ic" id="mus" aria-label="Musica"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wave" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="mute" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
  <button class="ic" id="gear" aria-label="Impostazioni"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
 </header>
-<div class="seg" id="mode" role="group" aria-label="Modalità">
- <button data-m="carte">Con le nostre carte</button><button data-m="parole">Con le parole</button>
-</div>
 <div id="teams" role="group" aria-label="Squadra in gioco"></div>
 
 <style>
 .nums{display:flex;justify-content:space-between;align-items:end;line-height:1}
-.nums p{margin:0}.nums p:last-child{text-align:right}
-.nums b{display:block;font-weight:900;font-size:clamp(58px,19vw,92px);line-height:.9;font-variant-numeric:tabular-nums}
+.nums p{margin:0}.nums b{display:block;font-weight:900;font-variant-numeric:tabular-nums}
+#sec{font-size:min(34vw,18vh,150px);line-height:.8;margin-left:-.03em}#sec.tre{font-size:min(26vw,18vh,150px)}
+.nums p:last-child{display:flex;align-items:baseline;gap:6px;font-weight:700}#pts{font-size:34px;line-height:.8}
 .hot #sec{color:#b3160a}
 #slip{--t:36px;background:linear-gradient(#4a3a58,#2a1238 12%,#2a1238 88%,#150720);border-radius:9px;min-height:84px;padding:12px 10px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:7px calc(var(--t)*.55);box-shadow:0 5px 0 #2a123830}
 #slip span{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
@@ -85,12 +80,14 @@ h1{white-space:nowrap;font-size:clamp(20px,5.8vw,25px);font-weight:900;line-heig
 .hot.run #dome{animation:th .5s infinite alternate}
 @keyframes th{to{transform:scale(1.025)}}
 .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.acts{visibility:hidden}.buzz .acts{visibility:visible;animation:su .16s ease-out}
+@keyframes su{from{transform:translateY(14px);opacity:0}}
 .acts button{min-height:74px;border-radius:12px;font-weight:700;line-height:1.1;padding:6px;box-shadow:0 5px 0 #2a123845}
 .acts button:active{transform:translateY(4px);box-shadow:0 1px 0 #2a123845}
 .acts button:disabled{opacity:.45}
 .acts b{display:block;font-size:28px;font-weight:900}
 #no{background:var(--ink);color:#fff}#pass{background:var(--paper)}#yes{background:var(--teal);color:#fff}
-@media (max-height:700px) and (max-width:819px){main{gap:7px;padding-block:4px 10px}#stage{min-height:150px}.nums b{font-size:50px}#slip{min-height:66px;padding-block:8px}.acts button{min-height:62px}.acts b{font-size:23px}}
+@media (max-height:700px) and (max-width:819px){main{gap:7px;padding-block:4px 10px}#stage{min-height:150px}#slip{min-height:66px;padding-block:8px}.acts button{min-height:62px}.acts b{font-size:23px}}
 @media (min-width:820px){main{max-width:1080px;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto auto auto 1fr auto auto;column-gap:48px;padding:20px 32px}
 main>*{grid-column:1}header{grid-column:1/-1!important}#stage{grid-column:2;grid-row:2/9;min-height:420px}#dome{width:min(100cqw,100cqh,560px)}#slip{align-self:center}#log{grid-column:1/-1}}
 </style>
@@ -100,9 +97,9 @@ main>*{grid-column:1}header{grid-column:1/-1!important}#stage{grid-column:2;grid
 .buzz #go{background:#5b2c78;box-shadow:0 5px 0 #371749}.run #go{background:var(--red);box-shadow:0 5px 0 #96170c}
 #go.via{visibility:hidden}
 main.solo{display:flex;max-width:560px;padding:10px 16px 14px}
-.solo #stage{display:none}.solo .nums{flex:1;align-items:center;min-height:150px}.solo .nums b{font-size:clamp(84px,30vw,160px)}
+.solo #stage{display:none}.solo .nums{flex:1;align-content:center;flex-wrap:wrap;min-height:130px}.solo #sec{font-size:min(50vw,30vh,250px)}.solo #sec.tre{font-size:min(34vw,30vh,250px)}.solo #pts{font-size:40px}
 </style>
-<div class="nums"><p><b id="sec">60</b>secondi</p><p><b id="pts">0</b>punti</p></div>
+<div class="nums"><p><b id="sec" role="timer" aria-label="Secondi">60</b></p><p><b id="pts">0</b><span id="ptl">punti</span></p></div>
 <div id="slip" aria-live="polite"></div>
 <p id="say" aria-live="polite"></p>
 <style>
@@ -307,7 +304,7 @@ viaggiare viaggio vicolo videogioco vigile vigna villa villaggio vincere vino vi
 vocabolario vocale voce volante volare volo volontario volpe vongola votare vulcano vuoto wafer yacht yoga yogurt zaino zampa zampogna zampone zanna zanzara zattera zebra
 zenzero zerbino zero zia zio zitto zoccolo zodiaco zombie zoo zucca zuccheriera zucchero zucchina zuppa`.split(/\s+/);
 const $=i=>document.getElementById(i),KEY='mezza-parola-1';
-const C={mode:'carte',dur:60,passes:3,nt:2,auto:false,neg:false,music:true,fx:true,vol:100,bil:1,solo:false,frecce:true,only:false,mine:'',names:['Squadra 1','Squadra 2','Squadra 3','Squadra 4']};
+const C={dur:60,passes:3,nt:2,auto:false,neg:false,music:true,fx:true,vol:100,bil:1,solo:false,frecce:true,only:false,mine:'',names:['Squadra 1','Squadra 2','Squadra 3','Squadra 4']};
 const fresh=()=>({st:'ready',left:C.dur*1000,pts:0,pass:C.passes,word:'',log:[],begun:false});
 let S=fresh(),T={cur:0,tot:[0,0,0,0]},used=[],hist=[],remoti=0,giro=0,primo=0,end=0,tick=0,lock=null,last=0;
 
@@ -404,13 +401,13 @@ const snap=()=>{hist.push(JSON.stringify({...S,left:left()}));if(hist.length>40)
 function wake(on){if(on){if(!lock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{lock=l;l.onrelease=()=>lock=null;if(S.st!='run')l.release()}).catch(()=>{})}else lock?.release().catch(()=>{})}
 function run(){
   audio();if(bipOn&&bipOn.buffer.duration>5)hush(); // ferma l'apertura, lascia finire i suoni brevi
-  S.begun=true;const nw=C.mode=='parole'&&!S.word;if(nw)S.word=draw();
+  S.begun=true;const nw=!S.word;if(nw)S.word=draw();
   end=performance.now()+S.left+(nw?spinMs(S.word):0); // il tempo conta da quando la parola è completa
   S.st='run';wake(true);musicOn();clearInterval(tick);tick=setInterval(beat,60);paint();if(nw)spin(S.word);
 }
 function halt(st){unspin();S.left=left();S.st=st;clearInterval(tick);musicOff();wake(false)}
 function beat(){if(left()<=0){snap();halt('over');S.left=0;note_(S.word,'Tempo scaduto');sfx('end');navigator.vibrate?.(300);paint()}else clock()}
-function note_(w,r){if(C.mode=='parole'&&w)S.log.push([w,r])}
+function note_(w,r){if(w)S.log.push([w,r])}
 function press(){
   const n=performance.now();if(n-last<350)return;last=n;
   if(S.st=='ready'||S.st=='buzz')run();
@@ -418,16 +415,14 @@ function press(){
   else next();
 }
 function judge(d){
-  if(S.st=='over'){snap();S.pts+=d;if(!C.neg)S.pts=Math.max(0,S.pts);return paint()}
-  if(!S.begun||S.st=='ready')return;
+  if(S.st!='buzz')return;
   snap();halt('ready');S.pts+=d;if(!C.neg)S.pts=Math.max(0,S.pts);
   note_(S.word,d>0?'Giusta':'Sbagliata');S.word='';nuovoGiro();sfx(d>0?'yes':'no');last=performance.now();
   C.auto?run():paint();
 }
 function pass(){
-  if(S.pass<1||(S.st!='run'&&S.st!='buzz'))return;
-  snap();const r=S.st=='run';S.pass--;note_(S.word,'Passo');S.word='';nuovoGiro();sfx('pass');
-  if(r){unspin();if(C.mode=='parole'){S.left=left();S.word=draw();end=performance.now()+S.left+spinMs(S.word);paint();spin(S.word)}else paint()}else{halt('ready');C.auto?run():paint()}
+  if(S.pass<1||S.st!='buzz')return;
+  snap();S.pass--;note_(S.word,'Passo');S.word='';nuovoGiro();sfx('pass');halt('ready');C.auto?run():paint();
 }
 function undo(){
   if(!hist.length)return;if(S.st=='run')halt('buzz');
@@ -439,28 +434,26 @@ function reset(){if(S.st=='run')halt('ready');hist=[];S=fresh();giro=primo=0;pai
 /* ---------- schermo ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function clock(){
-  const l=left();$('sec').textContent=Math.ceil(l/1000);
+  const l=left();$('sec').textContent=Math.ceil(l/1000);$('sec').className=l>99000?'tre':'';
   $('arc').setAttribute('stroke-dasharray',l>0?Math.min(100,l/(C.dur*10))+' 200':'0 200');
   $('arc').style.opacity=l>0?1:0;
   document.body.classList.toggle('hot',l<=10000&&S.begun&&S.st!='over');
 }
 function paint(){
-  const st=S.st,w=C.mode=='parole',many=C.nt>1,nx=C.names[(T.cur+1)%C.nt];
+  const st=S.st,many=C.nt>1,nx=C.names[(T.cur+1)%C.nt];
   document.body.className=st;
   $('lab').textContent={ready:'Via',run:'Stop',buzz:'Riprendi',over:many?'Cambio':'Ancora'}[st];$('lab').style.fontSize=st=='buzz'||st=='over'?'10cqmin':'';
   const solo=C.solo&&!!window.Telefono;document.querySelector('main').classList.toggle('solo',solo);turno();
   $('go').hidden=!solo;$('go').textContent=$('lab').textContent;$('go').classList.toggle('via',st=='run'&&remoti>0); // senza secondo telefono collegato lo Stop resta qui
   $('say').hidden=st!='over';$('say').textContent='Tempo! '+S.pts+(S.pts==1?' punto':' punti')+(many?'. Poi tocca a '+nx:'');
-  $('slip').hidden=!w;
-  if(w)board(S.word);
-  $('pts').textContent=S.pts;$('pl').textContent=S.pass;
-  $('pass').disabled=!S.pass||(st!='run'&&st!='buzz');$('yes').disabled=$('no').disabled=st=='ready';
+  board(S.word);
+  $('pts').textContent=S.pts;$('ptl').textContent=S.pts==1?'punto':'punti';$('pl').textContent=S.pass;
+  $('pass').disabled=!S.pass;
   $('undo').disabled=!hist.length;
   $('mus').classList.toggle('off',!C.music);$('mus').setAttribute('aria-pressed',C.music);
-  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.m==C.mode);
   $('teams').hidden=!many;
   $('teams').innerHTML=C.names.slice(0,C.nt).map((n,i)=>`<button data-i="${i}" aria-pressed="${i==T.cur}"><span>${esc(n)}</span><b>${T.tot[i]}</b></button>`).join('');
-  $('log').hidden=!(w&&st=='over'&&S.log.length);
+  $('log').hidden=!(st=='over'&&S.log.length);
   $('log').lastElementChild.innerHTML=S.log.map(([a,r])=>`<li><b>${esc(a)}</b><span>${r}</span></li>`).join('');
   clock();save();window.Telefono?.stato(st);
 }
@@ -500,7 +493,6 @@ $('gear').onclick=()=>{if(S.st=='run'){halt('buzz');paint()}form();$('set').show
 $('close').onclick=()=>$('set').close();
 $('set').onclick=e=>{if(e.target==$('set'))$('set').close()};
 $('set').onclose=()=>paint();
-$('mode').onclick=e=>{const m=e.target.dataset.m;if(!m||m==C.mode)return;if(S.st=='run')halt('buzz');C.mode=m;if(m=='carte')S.word='';hist=[];if(S.st=='buzz')S.st='ready';paint()};
 $('teams').onclick=e=>{const b=e.target.closest('button');if(!b||S.st=='run')return;T.cur=+b.dataset.i;paint()};
 $('set').addEventListener('click',e=>{
   const s=e.target.closest('.step'),b=e.target.closest('.step button');if(!b)return;
