@@ -94,6 +94,14 @@ h1{white-space:nowrap;font-size:clamp(20px,5.8vw,25px);font-weight:900;line-heig
 @media (min-width:820px){main{max-width:1080px;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto auto auto 1fr auto auto;column-gap:48px;padding:20px 32px}
 main>*{grid-column:1}header{grid-column:1/-1!important}#stage{grid-column:2;grid-row:2/7;min-height:420px}#dome{width:min(100cqw,100cqh,560px)}#slip{align-self:center}#log{grid-column:1/-1}}
 </style>
+<style>
+#go{min-height:76px;border-radius:14px;background:var(--teal);color:#fff;font-weight:900;font-size:28px;box-shadow:0 5px 0 #044743}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 #044743}
+.buzz #go{background:#5b2c78;box-shadow:0 5px 0 #371749}.run #go{background:var(--red);box-shadow:0 5px 0 #96170c}
+#go.via{visibility:hidden}
+main.solo{display:flex;max-width:560px;padding:10px 16px 14px}
+.solo #stage{display:none}.solo .nums{flex:1;align-items:center;min-height:150px}.solo .nums b{font-size:clamp(84px,30vw,160px)}
+</style>
 <div class="nums"><p><b id="sec">60</b>secondi</p><p><b id="pts">0</b>punti</p></div>
 <div id="slip" aria-live="polite"></div>
 <p id="say" aria-live="polite"></p>
@@ -109,6 +117,7 @@ main>*{grid-column:1}header{grid-column:1/-1!important}#stage{grid-column:2;grid
   <g id="cap"><circle id="c1" cx="100" cy="94" r="68"/>
    <g clip-path="url(#k)"><path d="M20 120q80 62 160-6v70H20z" fill="#000" opacity=".14"/><path d="M48 76C56 48 84 34 112 37c-26 4-46 18-54 42-3 8-12 6-10-3z" fill="#fff" opacity=".5"/></g></g>
  </svg><span id="lab"></span></button></div>
+<button id="go" hidden></button>
 <div class="acts">
  <button id="no"><b>−1</b>Sbagliata</button><button id="pass"><b id="pl">3</b>Passo</button><button id="yes"><b>+1</b>Giusta</button>
 </div>
@@ -155,6 +164,7 @@ label.btn{display:inline-grid;place-items:center;cursor:pointer}
  <div class="row">Squadre<span class="step" data-k="nt" data-s="1" data-a="1" data-z="4"></span></div>
  <label class="row">Dopo la risposta il tempo riparte da solo<input type="checkbox" id="auto"></label>
  <label class="row">Il punteggio può scendere sotto zero<input type="checkbox" id="neg"></label>
+ <label class="row" id="solor" hidden>Togli il pulsante Stop da questo telefono<input type="checkbox" id="solo"></label>
  <h3>Nomi delle squadre</h3><div id="names"></div>
  <h3>Suoni</h3>
  <label class="row">Musica<input type="checkbox" id="music"></label>
@@ -186,9 +196,9 @@ label.btn{display:inline-grid;place-items:center;cursor:pointer}
 {
 const WORDS=`ombrello,ascensore,cuscino,semaforo,valigia,specchio,forchetta,lenzuolo,rubinetto,telecomando,calendario,francobollo,scontrino,portachiavi,cerniera,bottone,cravatta,ciabatta,pigiama,sciarpa,guanto,cintura,tasca,occhiali,orologio,sveglia,candela,lampadina,presa,fiammifero,camino,tappeto,tenda,divano,cassetto,armadio,gruccia,scopa,spugna,sapone,dentifricio,asciugamano,pettine,rasoio,profumo,cerotto,termometro,siringa,stampella,bilancia,martello,chiodo,cacciavite,scala,pennello,vernice,colla,forbici,graffetta,righello,matita,gomma,quaderno,lavagna,zaino,pagella,diploma,biblioteca,dizionario,giornale,fumetto,busta,cartolina,indirizzo,citofono,balcone,cantina,soffitta,tetto,grondaia,cancello,giardino,siepe,innaffiatoio,girasole,quercia,foglia,radice,spina,fungo,castagna,ciliegia,anguria,limone,cipolla,aglio,carciofo,melanzana,peperoncino,basilico,sale,zucchero,farina,lievito,uovo,frittata,lasagna,risotto,polpetta,gelato,panettone,torrone,biscotto,marmellata,miele,burro,formaggio,caffè,tazzina,bicchiere,bottiglia,cavatappi,brindisi,tovaglia,mancia,cameriere,ricetta,padella,coperchio,mestolo,frullatore,frigorifero,lavatrice,ferro da stiro,treno,binario,biglietto,passaporto,dogana,aeroporto,paracadute,elicottero,traghetto,ancora,faro,porto,scoglio,onda,sabbia,ombrellone,conchiglia,bussola,mappa,bandiera,confine,montagna,ghiacciaio,valanga,sci,rifugio,lago,cascata,ponte,galleria,casello,autostrada,benzina,freno,volante,casco,bicicletta,monopattino,parcheggio,multa,patente,ambulanza,pompiere,postino,barbiere,idraulico,sarto,notaio,giudice,chirurgo,veterinario,pescatore,pastore,contadino,pilota,ballerina,pagliaccio,mago,regista,attore,sipario,applauso,palcoscenico,microfono,chitarra,tamburo,pianoforte,orchestra,ritornello,coro,karaoke,arbitro,rigore,portiere,fuorigioco,medaglia,podio,allenatore,spogliatoio,pallone,racchetta,scacchi,dado,domino,cruciverba,lotteria,aquilone,altalena,scivolo,trottola,bambola,burattino,maschera,coriandoli,regalo,fiocco,torta,compleanno,anniversario,matrimonio,anello,bouquet,testimone,suocera,gemelli,culla,ciuccio,favola,strega,drago,castello,principe,fantasma,pirata,tesoro,sirena,cammello,giraffa,elefante,pinguino,pipistrello,lumaca,farfalla,zanzara,formica,ragnatela,alveare,nido,piuma,gallo,pecora,asino,riccio,volpe,lupo,cicala,tartaruga,balena,squalo,polpo,acquario,guinzaglio,cuccia,temporale,fulmine,arcobaleno,nebbia,grandine,neve,slitta,pupazzo di neve,tramonto,eclissi,luna,cometa,astronauta,telescopio,razzo,ombra,eco,sogno,sbadiglio,solletico,singhiozzo,starnuto,abbraccio,bacio,sorriso,lacrima,segreto,bugia,promessa,scusa,scommessa,coraggio,pazienza,gelosia,nostalgia,fortuna,sfortuna,sorpresa,fretta,ritardo,coda,sciopero,stipendio,vacanza,colloquio,riunione,scrivania,stampante,tastiera,password,messaggio,fotografia,cornice,quadro,museo,statua,mosaico,piramide,colosseo,gondola,vulcano,isola,deserto,oasi,giungla,tenda da campeggio,sacco a pelo,falò,chitarrista,barzelletta,indovinello,proverbio,parolaccia,silenzio,rumore,campana,fischio,sirena dei pompieri,allarme,ladro,impronta,manette,detective,testamento,eredità,cassaforte,assegno,portafoglio,mutuo,trasloco,scatolone,vicino di casa,condominio,ascella,gomito,ginocchio,caviglia,mignolo,sopracciglio,barba,baffi,ricciolo,lentiggine,neo,tatuaggio`.split(',');
 const $=i=>document.getElementById(i),KEY='mezza-parola-1';
-const C={mode:'carte',dur:60,passes:3,nt:2,auto:false,neg:false,music:true,fx:true,vol:100,bil:1,only:false,mine:'',names:['Squadra 1','Squadra 2','Squadra 3','Squadra 4']};
+const C={mode:'carte',dur:60,passes:3,nt:2,auto:false,neg:false,music:true,fx:true,vol:100,bil:1,solo:false,only:false,mine:'',names:['Squadra 1','Squadra 2','Squadra 3','Squadra 4']};
 const fresh=()=>({st:'ready',left:C.dur*1000,pts:0,pass:C.passes,word:'',log:[],begun:false});
-let S=fresh(),T={cur:0,tot:[0,0,0,0]},used=[],hist=[],end=0,tick=0,lock=null,last=0;
+let S=fresh(),T={cur:0,tot:[0,0,0,0]},used=[],hist=[],remoti=0,end=0,tick=0,lock=null,last=0;
 
 /* ---------- salvataggio ---------- */
 const pack=()=>({C,S:{...S,left:left()},T,used});
@@ -324,6 +334,8 @@ function paint(){
   const st=S.st,w=C.mode=='parole',many=C.nt>1,nx=C.names[(T.cur+1)%C.nt];
   document.body.className=st;
   $('lab').textContent={ready:'Via',run:'Stop',buzz:'Riprendi',over:many?'Cambio':'Ancora'}[st];$('lab').style.fontSize=st=='buzz'||st=='over'?'10cqmin':'';
+  const solo=C.solo&&!!window.Telefono;document.querySelector('main').classList.toggle('solo',solo);
+  $('go').hidden=!solo;$('go').textContent=$('lab').textContent;$('go').classList.toggle('via',st=='run'&&remoti>0); // senza secondo telefono collegato lo Stop resta qui
   $('say').hidden=st!='over';$('say').textContent='Tempo! '+S.pts+(S.pts==1?' punto':' punti')+(many?'. Poi tocca a '+nx:'');
   $('slip').hidden=!w;
   if(w)board(S.word);
@@ -340,7 +352,7 @@ function paint(){
 }
 function form(){
   document.querySelectorAll('.step').forEach(s=>s.innerHTML=`<button aria-label="Meno">−</button><output>${C[s.dataset.k]}</output><button aria-label="Più">+</button>`);
-  for(const k of['auto','neg','music','fx','only'])$(k).checked=C[k];
+  for(const k of['auto','neg','music','fx','only','solo'])$(k).checked=C[k];
   $('vol').value=C.vol;$('mine').value=C.mine;
   $('names').innerHTML=C.names.slice(0,C.nt).map((n,i)=>`<input class="tn" id="nome${i}" maxlength="18" aria-label="Nome squadra ${i+1}" value="${esc(n)}">`).join('');
 }
@@ -359,15 +371,15 @@ function connect(fresh_){
     $('qr').innerHTML=`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Codice QR"><path d="${d}"/></svg>`;$('ind').textContent=u.replace(/^https?:\/\//,'')}
   Telefono.stato(S.st);
 }
-window.remoto=n=>{$('tel').classList.toggle('si',n>0);$('con').classList.toggle('si',n>0);$('cst').textContent=n>0?'Collegato':'';if(n>0&&$('con').open)setTimeout(()=>$('con').close(),1100)};
+window.remoto=n=>{remoti=n;paint();$('tel').classList.toggle('si',n>0);$('con').classList.toggle('si',n>0);$('cst').textContent=n>0?'Collegato':'';if(n>0&&$('con').open)setTimeout(()=>$('con').close(),1100)};
 window.pulsanteRemoto=()=>{if(S.st=='run')press()};
-if(window.Telefono)$('tel').hidden=false;
+if(window.Telefono)$('tel').hidden=$('solor').hidden=false;
 $('tel').onclick=()=>{if(S.st=='run'){halt('buzz');paint()}connect(true);$('con').showModal()};
 $('cx').onclick=()=>$('con').close();
 $('alt').onclick=()=>{ipn++;connect()};
 
 /* ---------- comandi ---------- */
-$('dome').onclick=press;$('yes').onclick=()=>judge(1);$('no').onclick=()=>judge(-1);$('pass').onclick=pass;$('undo').onclick=undo;
+$('dome').onclick=$('go').onclick=press;$('yes').onclick=()=>judge(1);$('no').onclick=()=>judge(-1);$('pass').onclick=pass;$('undo').onclick=undo;
 $('mus').onclick=()=>{C.music=!C.music;if(!C.music)hush();if(S.st=='run'){audio();C.music?musicOn():musicOff()}paint()};
 $('gear').onclick=()=>{if(S.st=='run'){halt('buzz');paint()}form();$('set').showModal()};
 $('close').onclick=()=>$('set').close();
@@ -382,7 +394,7 @@ $('set').addEventListener('click',e=>{
   if(k=='nt'){T.cur=Math.min(T.cur,C.nt-1);form()}else if(!S.begun)S=fresh();
   save();
 });
-for(const k of['auto','neg','music','fx','only'])$(k).onchange=e=>{C[k]=e.target.checked;save()};
+for(const k of['auto','neg','music','fx','only','solo'])$(k).onchange=e=>{C[k]=e.target.checked;save()};
 $('vol').oninput=e=>{C.vol=+e.target.value;vol();save()};
 $('mine').oninput=e=>{C.mine=e.target.value;save()};
 $('names').oninput=e=>{const i=+e.target.id.slice(4);C.names[i]=e.target.value.trim()||'Squadra '+(i+1);save()};
