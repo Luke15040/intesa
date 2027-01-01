@@ -55,10 +55,9 @@ h1{white-space:nowrap;font-size:clamp(20px,5.8vw,25px);font-weight:900;line-heig
 <div id="teams" role="group" aria-label="Squadra in gioco"></div>
 
 <style>
-.nums{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;line-height:1}
-.nums p{margin:0}.nums b{display:block;font-weight:900;font-variant-numeric:tabular-nums}
+.nums{display:grid;place-items:center;line-height:1}
+.nums p{margin:0}.nums b,#pts{font-weight:900;font-variant-numeric:tabular-nums}.nums b{display:block}
 #sec{font-size:min(29vw,16vh,130px);line-height:.8}#sec.tre{font-size:min(23vw,16vh,130px)}
-.pt{font-weight:700;font-size:15px}#pts{font-size:32px;line-height:.95}
 .hot #sec{color:#b3160a}
 #slip{--t:36px;background:linear-gradient(#4a3a58,#2a1238 12%,#2a1238 88%,#150720);border-radius:9px;min-height:84px;padding:12px 10px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:7px calc(var(--t)*.55);box-shadow:0 5px 0 #2a123830}
 #slip span{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
@@ -97,19 +96,21 @@ main>*{grid-column:1}header{grid-column:1/-1!important}#stage{grid-column:2;grid
 .buzz #go{background:#5b2c78;box-shadow:0 5px 0 #371749}.run #go{background:var(--red);box-shadow:0 5px 0 #96170c}
 #go.via{visibility:hidden}
 main.solo{display:flex;max-width:560px;padding:10px 16px 14px}
-.solo #stage{display:none}.solo .nums{flex:1;min-height:130px}.solo .tm{align-self:center}.solo #sec{font-size:min(42vw,26vh,210px)}.solo #sec.tre{font-size:min(29vw,26vh,210px)}.solo #pts{font-size:38px}
+.solo #stage{display:none}.solo .nums{flex:1;min-height:130px}.solo #sec{font-size:min(42vw,26vh,210px)}.solo #sec.tre{font-size:min(29vw,26vh,210px)}
 </style>
-<div class="nums"><p class="pt"><b id="pts">0</b><span id="ptl">punti</span></p><p class="tm"><b id="sec" role="timer" aria-label="Secondi">60</b></p></div>
+<div class="nums"><p class="tm"><b id="sec" role="timer" aria-label="Secondi">60</b></p></div>
 <div id="slip" aria-live="polite"></div>
 <p id="say" aria-live="polite"></p>
 <style>
-#turno{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 6px;background:none;border-radius:0}
+.riga{position:relative;min-height:44px}
+.pt{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;pointer-events:none}#pts{font-size:34px;line-height:1}
+#turno{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 6px;background:none;border-radius:0}
 #turno span{display:block;line-height:0;color:var(--ink);opacity:.16;transition:opacity .12s}
 #turno svg{height:26px;width:46px;fill:currentColor}
 #turno.sx span:first-child,#turno.dx span:last-child{opacity:1}
 .over #turno{visibility:hidden}
 </style>
-<button id="turno" class="sx"><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 28 36 3v15h60v20H36v15z"/></svg></span><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M96 28 64 3v15H4v20h60v15z"/></svg></span></button>
+<div class="riga"><button id="turno" class="sx"><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 28 36 3v15h60v20H36v15z"/></svg></span><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M96 28 64 3v15H4v20h60v15z"/></svg></span></button><p class="pt"><b id="pts">0</b><span id="ptl">punti</span></p></div>
 <div id="stage"><button id="dome">
  <svg viewBox="0 0 200 200" aria-hidden="true">
   <defs><clipPath id="k"><circle cx="100" cy="94" r="68"/></clipPath></defs>
