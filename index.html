@@ -106,11 +106,10 @@ main.solo{display:flex;max-width:560px;padding:10px 16px 14px}
 <div id="slip" aria-live="polite"></div>
 <p id="say" aria-live="polite"></p>
 <style>
-#turno{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:44px;padding:0;background:none;border-radius:12px}
-#turno span{display:grid;place-items:center;border-radius:12px;background:#2a12381f;color:#2a123845}
-#turno svg{height:22px;width:40px;fill:currentColor}
-#turno.sx span:first-child,#turno.dx span:last-child{background:var(--ink);color:var(--sun)}
-.run #turno.sx span:first-child,.run #turno.dx span:last-child{background:var(--red);color:#fff}
+#turno{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 6px;background:none;border-radius:0}
+#turno span{display:block;line-height:0;color:var(--ink);opacity:.16;transition:opacity .12s}
+#turno svg{height:26px;width:46px;fill:currentColor}
+#turno.sx span:first-child,#turno.dx span:last-child{opacity:1}
 .over #turno{visibility:hidden}
 </style>
 <button id="turno" class="sx"><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 28 36 3v15h60v20H36v15z"/></svg></span><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M96 28 64 3v15H4v20h60v15z"/></svg></span></button>
