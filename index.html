@@ -194,7 +194,109 @@ label.btn{display:inline-grid;place-items:center;cursor:pointer}
 <script src="rete.js"></script>
 <script>
 {
-const WORDS=`ombrello,ascensore,cuscino,semaforo,valigia,specchio,forchetta,lenzuolo,rubinetto,telecomando,calendario,francobollo,scontrino,portachiavi,cerniera,bottone,cravatta,ciabatta,pigiama,sciarpa,guanto,cintura,tasca,occhiali,orologio,sveglia,candela,lampadina,presa,fiammifero,camino,tappeto,tenda,divano,cassetto,armadio,gruccia,scopa,spugna,sapone,dentifricio,asciugamano,pettine,rasoio,profumo,cerotto,termometro,siringa,stampella,bilancia,martello,chiodo,cacciavite,scala,pennello,vernice,colla,forbici,graffetta,righello,matita,gomma,quaderno,lavagna,zaino,pagella,diploma,biblioteca,dizionario,giornale,fumetto,busta,cartolina,indirizzo,citofono,balcone,cantina,soffitta,tetto,grondaia,cancello,giardino,siepe,innaffiatoio,girasole,quercia,foglia,radice,spina,fungo,castagna,ciliegia,anguria,limone,cipolla,aglio,carciofo,melanzana,peperoncino,basilico,sale,zucchero,farina,lievito,uovo,frittata,lasagna,risotto,polpetta,gelato,panettone,torrone,biscotto,marmellata,miele,burro,formaggio,caffè,tazzina,bicchiere,bottiglia,cavatappi,brindisi,tovaglia,mancia,cameriere,ricetta,padella,coperchio,mestolo,frullatore,frigorifero,lavatrice,ferro da stiro,treno,binario,biglietto,passaporto,dogana,aeroporto,paracadute,elicottero,traghetto,ancora,faro,porto,scoglio,onda,sabbia,ombrellone,conchiglia,bussola,mappa,bandiera,confine,montagna,ghiacciaio,valanga,sci,rifugio,lago,cascata,ponte,galleria,casello,autostrada,benzina,freno,volante,casco,bicicletta,monopattino,parcheggio,multa,patente,ambulanza,pompiere,postino,barbiere,idraulico,sarto,notaio,giudice,chirurgo,veterinario,pescatore,pastore,contadino,pilota,ballerina,pagliaccio,mago,regista,attore,sipario,applauso,palcoscenico,microfono,chitarra,tamburo,pianoforte,orchestra,ritornello,coro,karaoke,arbitro,rigore,portiere,fuorigioco,medaglia,podio,allenatore,spogliatoio,pallone,racchetta,scacchi,dado,domino,cruciverba,lotteria,aquilone,altalena,scivolo,trottola,bambola,burattino,maschera,coriandoli,regalo,fiocco,torta,compleanno,anniversario,matrimonio,anello,bouquet,testimone,suocera,gemelli,culla,ciuccio,favola,strega,drago,castello,principe,fantasma,pirata,tesoro,sirena,cammello,giraffa,elefante,pinguino,pipistrello,lumaca,farfalla,zanzara,formica,ragnatela,alveare,nido,piuma,gallo,pecora,asino,riccio,volpe,lupo,cicala,tartaruga,balena,squalo,polpo,acquario,guinzaglio,cuccia,temporale,fulmine,arcobaleno,nebbia,grandine,neve,slitta,pupazzo di neve,tramonto,eclissi,luna,cometa,astronauta,telescopio,razzo,ombra,eco,sogno,sbadiglio,solletico,singhiozzo,starnuto,abbraccio,bacio,sorriso,lacrima,segreto,bugia,promessa,scusa,scommessa,coraggio,pazienza,gelosia,nostalgia,fortuna,sfortuna,sorpresa,fretta,ritardo,coda,sciopero,stipendio,vacanza,colloquio,riunione,scrivania,stampante,tastiera,password,messaggio,fotografia,cornice,quadro,museo,statua,mosaico,piramide,colosseo,gondola,vulcano,isola,deserto,oasi,giungla,tenda da campeggio,sacco a pelo,falò,chitarrista,barzelletta,indovinello,proverbio,parolaccia,silenzio,rumore,campana,fischio,sirena dei pompieri,allarme,ladro,impronta,manette,detective,testamento,eredità,cassaforte,assegno,portafoglio,mutuo,trasloco,scatolone,vicino di casa,condominio,ascella,gomito,ginocchio,caviglia,mignolo,sopracciglio,barba,baffi,ricciolo,lentiggine,neo,tatuaggio`.split(',');
+const WORDS=`abbaiare abbraccio abbronzatura abitudine accappatoio accendino accento acciuga aceto acquario acrobata aeroporto agenda aggiustare aglio agosto aiuola albergo albero
+alfabeto alga allarme allenatore allergia alluce alluvione alpinista altalena altare altoparlante alunno alveare amaca amaro ambizione ambulanza amicizia amore ananas
+anatra ancora anello anfora angelo angolo anguilla anguria anima annaffiare anniversario annuncio antenna antico antipasto ape aperitivo appendiabiti appetito applauso
+appuntamento aprire aquila aquilone arachide aragosta arancia arbitro architetto arco arcobaleno argento armadio armatura aroma arpa arrabbiato arrampicata arrosto
+arrotino artiglio ascella ascensore ascia asciugacapelli asciugamano asilo asino aspettare aspirapolvere aspirina assaggiare assegno astronauta astuccio atleta
+attaccapanni attore audace autista autobus autografo autostrada autunno avocado avvocato avvoltoio babbuino baccalà bacchetta baciamano bacio baffi bagaglio bagnino bagno
+balcone balena ballare ballerina bambino bambola banana banca bancarella banco banconota bandiera bar barattolo barba barbiere barca barella barile barista barriera
+barzelletta basilica basilico bastone battaglia batteria battesimo bavaglino befana belva benda beneficenza benzina berretto bersaglio biancheria biberon bibita
+biblioteca bicchiere bicicletta bidello bidone biglietto bigodino bilancia biliardo binario biologo birra biscotto bisnonno bistecca bivio bocciare bocciolo bolla
+bolletta bombolone bonsai borotalco borsa bosco botola botte bottiglia bottino bottone bouquet bowling braccialetto bradipo branco bretelle briciola brigante brillare
+brina brindisi brivido brodo bronzo bruciare bruco brufolo bruschetta bucato buccia buco budino bufera buffone bugia bugiardo buio bullone buonanotte buongiorno burattino
+burrasca burro bussola busta buttafuori cabina cacao caccia cacciatore cacciavite cactus cadere caffè caffettiera calamaro calamita calcetto calciatore calcio
+calcolatrice caldaia caldo calendario calice calvo calza calzino calzolaio camaleonte cambiare camera cameriere camicia camino camion cammello cammino campana campanile
+campeggio campione canale canarino cancellare cancello candeggina candela candidato candito cane canestro canguro cannella cannolo cannone cannuccia canoa canotto
+cantante cantare cantiere cantina canzone capanna capello capitano capitombolo capodanno cappello cappotto cappuccino capra capretto capriccio capriola carabiniere
+caramella carbonara carbone carcere carciofo cardinale carezza carie carnevale carota carriera carriola carrozza carrucola carta cartello cartoleria cartolina cartone
+casalinga cascata casco casello cassaforte cassetto cassiere castagna castello castoro catalogo catena catrame cavaliere cavallo cavatappi caviale caviglia cavolfiore
+ceci celebre cemento cena cenere centesimo centimetro centralino cerbiatto cercare cerchio cereali cerniera cerotto cervello cervo cesoie cespuglio cestino cetriolo
+chiacchierare chiave chiesa chiocciola chiodo chirurgia chirurgo chitarra chitarrista chiudere ciabatta ciambella cicala cicatrice ciclista cicogna cielo ciglia cigno
+ciliegia cima cinema cinghiale cintura cioccolato cipolla cipresso cipria circo citofono città ciuccio ciuffo civetta clacson clessidra cliente clown coccinella cocco
+coccodrillo cocktail cocomero coda codice cognata cognome coincidenza colapasta colazione colesterolo colibrì colino colla collana collezione collina collirio collo
+colloquio colomba colonna colore colosseo coltello comandante combattere cometa comico comignolo commedia commesso comodino compasso compito compleanno complice
+complimento comprare computer concerto conchiglia concorso condimento condire condominio confessione confine coniglio consiglio contadino contare contatore coperchio
+coperta copertina copiare coppia coraggio corallo corazza corda coriandoli cornetto cornice coro corona correre corrida corridoio corriere corsaro cortile corvo costume
+cotone cottura cratere cravatta creare credere crema crepuscolo cresta criceto crisi cristallo crociera croissant crosta cruciverba cruscotto cubo cuccetta cucchiaio
+cuccia cucciolo cucinare cucire cugino culla cuoco cuore cupola curva cuscino custode dado danza davanzale debito debole decollo delfino delitto democrazia dente dentiera
+dentifricio dentista deodorante deserto detective detersivo dettato diadema diamante diario diavolo dieta difetto digiuno diluvio dimagrire dimenticare dinosauro diploma
+direttore diritto disco discoteca disegnare disordine dispari dispensa dispetto distratto distributore dito dittatore divano divieto divisa divorzio dizionario doccia
+dogana dolce dolore domanda domatore domenica domino dondolo donna dormire dottore drago droghiere duello duomo eccezione eclissi eco edera edicola educato elastico
+elefante elegante elettricista elezione elica elicottero elmetto emergenza emozione enigma entusiasmo equilibrio equipaggio erba eredità eremita eroe errore eruzione
+esame escursione esercito esperimento esploratore esplosione estate estetista etichetta euro evaso fabbrica facchino faccia falcone falegname falò fame famiglia fango
+fantasia fantasma fantino faraone farfalla farina farmacia faro fata fatica fattoria favola fazzoletto febbre fedeltà fegato felice felpa fenicottero ferita fermata ferro
+festa fetta fiaba fiamma fiammifero fico fidanzato fieno figurina fila film filo filtro finestra finocchio fiocco fionda fioraio fiore firma fisarmonica fischio fiume
+flauto foca focaccia foglia folla fondotinta fontana forbici forchetta foresta forfora formaggio formica fornaio forno forte fortuna foschia fossile fotografia fotografo
+fragola frana francobollo frase fratello freccia freddo frenare freno fresco fretta friggere frigorifero frittata frittella frizzante fronte frullatore frusta frutta
+fucile fuga fuggire fulmine fumetto fumo fune funerale fungo funivia fuoco fuorigioco furbo furgone furto futuro gabbia gabbiano galeotto galera galleria gallina gallo
+gamba gamberetto gambero gara garage garofano garza gatto gazza gazzella gelataio gelato gelo gelosia geloso gelsomino gemelli gengiva genio geometra gettone ghepardo
+ghiacciaio ghiaccio ghiacciolo ghiaia ghianda ghirlanda giacca giaguaro giallo giardino gigante giglio ginnastica ginocchiera ginocchio giocare giocattolo gioielliere
+gioiello giornale giostra giovane giraffa girandola girasole girino gita giudicare giudice giungla giuramento gladiatore gnocchi gnomo goccia gol golfo goloso gomito
+gomitolo gomma gondola gonfiare gonna gorilla gradino graffetta graffio grammatica granaio granchio grandine grano grappa grasso grattacielo grattugia gregge grembiule
+grido grigliata grillo grissino grondaia grotta gru gruccia gruviera guancia guanciale guanto guardare guardaroba guardia guarire guerra gufo guida guidare guinzaglio
+guscio hamburger hostess hotel idea idolo idrante idraulico iena igloo ignorante imbarazzo imbianchino imbuto imitare immersione immondizia impacchettare imparare impasto
+imperatore impermeabile impiegato impronta incantesimo incendio inchino inchiostro inciampare incidente incrocio incubo indagine indice indirizzo indizio indovinello
+indovino infanzia infermiere inferno inganno ingorgo ingrediente iniezione innaffiatoio innamorato inno inquilino insalata insegnante insetto insonnia interprete
+interrogazione interruttore intervista intonaco invecchiare inventore inverno investigatore invidia invisibile invito ipnosi isola istrice karaoke karate kiwi koala
+labbro labirinto lacrima ladro lago lama lametta lampada lampadina lampione lana lancetta lanterna lasagna lattaio latte lattina lattuga laurea lava lavagna lavandino
+lavare lavastoviglie lavatrice lavoro leccare legge leggenda leggere leggero legno lente lenticchia lentiggine lento lenzuolo leone leopardo lepre lettera letto libellula
+libertà libraio libreria libro licenziamento lievito lima limonata limone lingua liquirizia liscio litigare litro locanda locomotiva lotta lotteria lucchetto lucciola
+luce lucertola lucidare lumaca luna lunapark lunedì lungo lupo maccheroni macchia macchina macedonia macellaio madre maestro magazzino maggiolino maglia maglione mago
+magro maiale maionese malinconia mammut mancia mancino mandarino mandolino mandorla manette manichino manico maniglia mano mansarda mantello manubrio mappa marciapiede
+mare margherita marinaio marionetta marito marmellata marmitta marmo marmotta martedì martello marziano mascara mascella maschera massaggio mastino matematica materasso
+matita matrigna matrimonio matterello mattone maturità medaglia mela melanzana melodia melone memoria mendicante mensa mento menù mercato meridiana meringa merlo merluzzo
+messa messaggio mestiere mestolo meteorite metro metropolitana mezzanotte miccia microfono microscopio miele mignolo miliardario militare mimosa minestrone miniera
+miracolo miraggio mirtillo missile mistero mobile moda modella moglie molla mollusco monaco mondo monello moneta mongolfiera monopattino montagna monumento mora morbido
+mordere morso mosaico mosca moscerino moscone mostarda mostro motore motorino motoscafo mouse mozzarella mucca muffa mugnaio mulino multa mummia muratore muro muschio
+muscolo museo musica mutuo nascondere nascondiglio nascondino naso nastro natale natura naufrago nave navigare nebbia negoziante negozio nemico neo neonato nervoso neve
+nido nipote nocciola noce noia noleggio nome nonna nonno nord nostalgia nota notaio notizia notte nozze nudo numero nuotare nuvola oasi oblò oca occhiali occhiata occhio
+oceano odore offerta offesa officina olio oliva ombelico ombra ombrello ombrellone omelette onda onestà onesto opera operaio orario orca orchestra orchidea ordine
+orecchino orecchio orfano origano orlo orma oro orologio oroscopo orsacchiotto orso ortica ortolano ospedale ospite osso ostello osteria ostrica ottico ottobre ovatta
+ovest pacco pace padella padre padrino padrone paesaggio paese pagare pagella pagina paglia pagliaccio palazzo palcoscenico palestra paletta pallone palma palombaro
+palpebra palude panca pancetta panchina pancia panda pane panetteria panettone panino panna pannolino panorama pantaloni pantera pantofola papà papavero papera papiro
+pappagallo paracadute paradiso parafulmine paralume parassita paravento parcheggiare parcheggio parente parete parlare parmigiano parola parolaccia parrucca parrucchiere
+partenza partita passaggio passamontagna passaporto passatempo passeggero passeggiata passeggino passero passo password pasta pastello pasticciere pasticcino pastiglia
+pastore patatine patente patrigno pattinaggio pattini pattumiera paura pavimento pavone pazienza pazzo peccato pecora pecorino pedaggio pedale pedone pelle pellicano
+pelliccia peluche penna pennarello pennello pensare pensione pentola pepe peperoncino pera perdere perdono perla permaloso persiana pesante pesare pesca pescare pescatore
+pesce petalo pettegolo pettinare pettine petto pezzo piadina pianeta piangere pianoforte pianta pianura piastrella piatto piazza piccione piede piega pieno pietra pigiama
+pigna pigro pila pilastro pillola pilota pinguino pinna pinolo pinza pioggia piovra pipa pipistrello piramide pirata piscina pisello pisolino pista pistacchio pistola
+pittore piuma pizza pizzaiolo plastica podio poesia poeta polenta poliziotto pollaio pollice pollo polmone polpetta polpo polso poltrona polvere pomata pomeriggio
+pomodoro pompelmo pompiere ponte popcorn porcellana porcospino porro porta portachiavi portafoglio portafortuna portiera portiere portinaio porto portone posacenere
+posata posta postino potare povero pozzanghera pozzo pranzo predica prefisso pregare premio prepotente presa presepe preside presidente prestigiatore prestito prete
+prezzemolo prezzo prigione primavera principe principessa processo professore profeta profumo progetto proiettore prologo promessa pronuncia prosciutto prova provare
+proverbio provino prugna pubblicità pugile pugno pulce pulcino pulire puma punire puntina puntuale puntura pupazzo purè puzza puzzle puzzola quaderno quadrato
+quadrifoglio quadro quaglia quartiere quercia questura quiz racchetta raccogliere racconto radiatore radice radio raffreddore ragazzo ragnatela ragno ragù rame ramo rana
+ranocchio rapa rapina rasoio rastrello ravanello ravioli razza razzo re recinto record redini regalo reggiseno regina regista regola regolamento relitto remare remo renna
+respirare rete retromarcia rettangolo riccio ricciolo ricetta rifugio righello rigore rima rimbalzo rimorchio rimpianto rincorsa ringhiera ringraziare rinoceronte
+ripetere riposare riso risotto risparmio risposta ristorante ritardo ritornello ritratto riunione riva rivale rivista robot roccia romanzo rompere rondine ronzio rosa
+rospo rossetto rosso rotolo rotonda rovescio rubare rubinetto ruga ruggine ruggito rumore ruota ruscello russare sabato sabbia sacco sacerdote sacrificio saggio sala
+salame sale salita salmone salotto salsa salsiccia saltare salumiere salute salvadanaio salvagente salvataggio sandalo sangue sanguisuga santo sapone sarcofago sardina
+sarto sasso sassofono satellite sbadato sbadiglio sbaglio sbarco sberla sbucciare scacchi scaffale scala scaldabagno scalinata scalzo scambio scandalo scappare scarabeo
+scarafaggio scarpa scarpone scatola scatolone scegliere scheletro schermo scherzo schiacciare schiaffo schiena schiuma sci sciabola sciacallo scialle sciame sciare
+sciarpa scienziato scimmia scimpanzé scintilla sciogliere sciopero sciroppo scivolare scivolo scivoloso scodella scogliera scoglio scoiattolo scolapasta scommessa
+scommettere sconto scontrino scontro scopa scorciatoia scorpione scotch scottatura scrittore scrivania scrivere scudo scultore scuola scusa sdraio secchio secolo secondo
+sedano sedia segnale segnalibro segretaria segreto semaforo seme semifreddo seminare senape sentiero sentinella seppia sera serenata sereno serpente serra serratura
+sesamo seta sete settimana sfida sfilata sfinge sfortuna sforzo sguardo siccità siepe siesta sigaretta sigaro signora silenzio sindaco sinfonia singhiozzo sipario sirena
+siringa slitta smalto smeraldo smoking soffiare soffice soffitta soffitto sogliola sognare sogno soldato soldo sole solitario solitudine solletico sonnambulo sonno
+sopportare sopracciglio sorella sorpasso sorpresa sorriso sorte sospiro sottomarino sottoveste spada spaghetti spalla sparo spaventare spazio spazzacamino spazzatura
+spazzola spazzolino specchio spegnere spendere speranza sperone spettatore spettro spezia spia spiaggia spiedino spiga spilla spillo spina spinaci spingere spirale
+spogliatoio spolverare sporco sportello sposa sposo spremuta spruzzo spugna spumante squadra squalifica squalo squillo stadio stagno stalla stampante stanco stanza
+starnutire starnuto statua stazione stecchino stella stendino stipendio stirare stivale stoffa stomaco straccio strada strappo strategia strega strillo strofinaccio
+struzzo studente studiare stufa stupido subacqueo succo sud sudare sudore suggerire suggeritore sughero suocera suola supermercato superstizione supplente surf sussurro
+sveglia sveglio svenire svitare tabaccheria tabellone tacchino tacco tachimetro taglia tagliare tagliatelle tagliola talento talismano talpa tamburo tamponamento tana
+tango tappeto tappo tarallo targa tartaruga tartufo tasca tassista tastiera tasto tatuaggio taverna tavola taxi tazzina teatro tegame tegola telaio telecomando telefonare
+telefono telegiornale telegramma telescopio televisione temperamatite tempesta tempio temporale tenaglia tenda tendone tenerezza tennis tenore tentacolo termometro
+termosifone terra terrazzo terremoto teschio tesoro testa testamento testardo testimone tetto tigre timbro timido timone tiramisù tirare toast tombola tonno tonsille topo
+torcia torero tornado torneo toro torre torrente torrone torta tortellini tosse tostapane tovaglia tovagliolo tradimento traduttore traffico traghetto traguardo
+tramezzino tramonto trampolino trapano trapezio trappola trasloco trasparente trattore traversata treccia tredici treno treppiede triangolo tribunale tricheco triciclo
+tricolore trifoglio triglia trofeo tromba trombone tronco trono trota trottola truccare trucco truffa tuba tuffo tulipano tunnel tuono tuorlo turbante turista tuta
+ubriaco uccello ufficio ulivo umidità umido umore uncinetto uncino unghia uniforme università uomo uovo uragano urlare urlo uscita usignolo uva vacanza vaccino vagabondo
+vagone valanga valigia valzer vampiro vanga vaniglia vanitoso vapore vasca vaso vassoio vecchio vedere vedova vela veleno veliero velluto velo veloce vendemmia vendere
+vendetta venerdì ventaglio ventilatore vento ventre verdura vergogna verità verme vernice verza vescovo vespa vestaglia vestito veterinario vetraio vetrina vetro
+viaggiare viaggio vicolo videogioco vigile vigna villa villaggio vincere vino viola violino violoncello vipera vischio visiera visita vita vite vitello vittoria
+vocabolario vocale voce volante volare volo volontario volpe vongola votare vulcano vuoto wafer yacht yoga yogurt zaino zampa zampogna zampone zanna zanzara zattera zebra
+zenzero zerbino zero zia zio zitto zoccolo zodiaco zombie zoo zucca zuccheriera zucchero zucchina zuppa`.split(/\s+/);
 const $=i=>document.getElementById(i),KEY='mezza-parola-1';
 const C={mode:'carte',dur:60,passes:3,nt:2,auto:false,neg:false,music:true,fx:true,vol:100,bil:1,solo:false,only:false,mine:'',names:['Squadra 1','Squadra 2','Squadra 3','Squadra 4']};
 const fresh=()=>({st:'ready',left:C.dur*1000,pts:0,pass:C.passes,word:'',log:[],begun:false});
