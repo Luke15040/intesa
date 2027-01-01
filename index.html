@@ -98,7 +98,7 @@ main>*{grid-column:1}header{grid-column:1/-1!important}#stage{grid-column:2;grid
 #go{min-height:76px;border-radius:14px;background:var(--teal);color:#fff;font-weight:900;font-size:28px;box-shadow:0 5px 0 #044743}
 #go:active{transform:translateY(4px);box-shadow:0 1px 0 #044743}
 .buzz #go{background:#5b2c78;box-shadow:0 5px 0 #371749}.run #go{background:var(--red);box-shadow:0 5px 0 #96170c}
-#go.via{display:none}
+#go.via{visibility:hidden}
 main.solo{display:flex;max-width:560px;padding:10px 16px 14px}
 .solo #stage{display:none}.solo .nums{flex:1;align-items:center;min-height:150px}.solo .nums b{font-size:clamp(84px,30vw,160px)}
 </style>
@@ -106,14 +106,12 @@ main.solo{display:flex;max-width:560px;padding:10px 16px 14px}
 <div id="slip" aria-live="polite"></div>
 <p id="say" aria-live="polite"></p>
 <style>
-#turno{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:62px;padding:0;background:none;border-radius:12px}
+#turno{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:44px;padding:0;background:none;border-radius:12px}
 #turno span{display:grid;place-items:center;border-radius:12px;background:#2a12381f;color:#2a123845}
-#turno svg{height:38px;width:68px;fill:currentColor}
+#turno svg{height:22px;width:40px;fill:currentColor}
 #turno.sx span:first-child,#turno.dx span:last-child{background:var(--ink);color:var(--sun)}
-.run #turno.sx span:first-child,.run #turno.dx span:last-child{background:var(--red);color:#fff;box-shadow:0 5px 0 #96170c}
+.run #turno.sx span:first-child,.run #turno.dx span:last-child{background:var(--red);color:#fff}
 .over #turno{visibility:hidden}
-.solo #turno{min-height:84px}.solo #turno svg{height:52px;width:93px}
-.solo.corre #turno{min-height:170px}.solo.corre #turno svg{height:84px;width:min(150px,36vw)}
 </style>
 <button id="turno" class="sx"><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 28 36 3v15h60v20H36v15z"/></svg></span><span><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M96 28 64 3v15H4v20h60v15z"/></svg></span></button>
 <div id="stage"><button id="dome">
@@ -451,7 +449,7 @@ function paint(){
   const st=S.st,w=C.mode=='parole',many=C.nt>1,nx=C.names[(T.cur+1)%C.nt];
   document.body.className=st;
   $('lab').textContent={ready:'Via',run:'Stop',buzz:'Riprendi',over:many?'Cambio':'Ancora'}[st];$('lab').style.fontSize=st=='buzz'||st=='over'?'10cqmin':'';
-  const solo=C.solo&&!!window.Telefono;document.querySelector('main').classList.toggle('solo',solo);document.querySelector('main').classList.toggle('corre',st=='run'&&remoti>0);turno();
+  const solo=C.solo&&!!window.Telefono;document.querySelector('main').classList.toggle('solo',solo);turno();
   $('go').hidden=!solo;$('go').textContent=$('lab').textContent;$('go').classList.toggle('via',st=='run'&&remoti>0); // senza secondo telefono collegato lo Stop resta qui
   $('say').hidden=st!='over';$('say').textContent='Tempo! '+S.pts+(S.pts==1?' punto':' punti')+(many?'. Poi tocca a '+nx:'');
   $('slip').hidden=!w;
